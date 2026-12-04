@@ -416,7 +416,7 @@
 		</data>
 		<key>Headers/JitsiMeet.h</key>
 		<data>
-		jg+oaZJXNtJLz8WBLOXMJAJTUF8=
+		x+hlRgojcm/wSpw3G4JevEmfa7g=
 		</data>
 		<key>Headers/JitsiMeetBaseLogHandler.h</key>
 		<data>
@@ -452,7 +452,7 @@
 		</data>
 		<key>Info.plist</key>
 		<data>
-		oTuUTfjTzeNXI89ubPNrZ6QMwEA=
+		p6wWXVDWGsjjwpJaJ+MwsxqDqiI=
 		</data>
 		<key>Modules/JitsiMeetSDK.swiftmodule/arm64-apple-ios-simulator.abi.json</key>
 		<data>
@@ -472,7 +472,7 @@
 		</data>
 		<key>Modules/JitsiMeetSDK.swiftmodule/arm64-apple-ios-simulator.swiftmodule</key>
 		<data>
-		Tz62tMAya/Ls5KOEfEneM7PF8zQ=
+		m06s0CNLhoWVa7C32cGXI7gPAm4=
 		</data>
 		<key>Modules/JitsiMeetSDK.swiftmodule/x86_64-apple-ios-simulator.abi.json</key>
 		<data>
@@ -492,7 +492,7 @@
 		</data>
 		<key>Modules/JitsiMeetSDK.swiftmodule/x86_64-apple-ios-simulator.swiftmodule</key>
 		<data>
-		iAz3f/x309iyJs9Fwj6on0zIQZs=
+		Ltgn0T22vpIByy/zjsavBH4dL/Y=
 		</data>
 		<key>Modules/module.modulemap</key>
 		<data>
@@ -792,7 +792,7 @@
 		</data>
 		<key>main.jsbundle</key>
 		<data>
-		n/ukCbAaBXisbB2xlQjtYLXNhfA=
+		yEVpnUbypZQ4JCVSC/KRF81Hcxc=
 		</data>
 		<key>noAudioSignal.mp3</key>
 		<data>
@@ -1542,7 +1542,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			z3HaUt8K0vqspZEoc5faAidJwFzpY/9kv1a8sRr1cwY=
+			QmUT2XCd1WmmzMvI8nCv+9bvzM6CLwquvHawWp3zPV8=
 			</data>
 		</dict>
 		<key>Headers/JitsiMeetBaseLogHandler.h</key>
@@ -1633,7 +1633,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			U/3cjXRwv08MZUIaf5lmIyOBlq+VksBPaM567y+bqtw=
+			qLtzUq2kG4k0A+MNQv52A6RLPcxoCKFazzHecn+EACc=
 			</data>
 		</dict>
 		<key>Modules/JitsiMeetSDK.swiftmodule/x86_64-apple-ios-simulator.abi.json</key>
@@ -1668,7 +1668,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			iaDhLlC7qbnF71RtLfy13tdrd6mXgYqx2Aoq8Syw2xg=
+			avV2+XRhyrmpKsCqq2oIOUFcgu/tTbnGwwhe8mDzqvM=
 			</data>
 		</dict>
 		<key>Modules/module.modulemap</key>
@@ -2193,7 +2193,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			dR9l9wP2wiM8Qk8KpgtXsIlvMr+AWxKB6agelH1VgHw=
+			JKr+BPeMtN27oB4WqjDuV553IPLgw4qfe8GQ4Fhf8jY=
 			</data>
 		</dict>
 		<key>noAudioSignal.mp3</key>
