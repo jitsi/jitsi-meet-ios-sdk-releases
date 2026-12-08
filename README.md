@@ -50,10 +50,19 @@ Choose **only one** product: `JitsiMeetSDK` **or** `JitsiMeetSDKLite`.
 
 #### **JitsiMeetSDKLite**
 
-Do not use a full release tag such as `13.3.1` for `JitsiMeetSDKLite`. 
-At a full tag like `13.3.1`, `lite/Frameworks` still contains the previous Lite build, 
-because the Lite release is committed after the full release. 
-Always use the matching `-lite` tag instead.
+For `13.4.0` and earlier releases, the full release tag (for example `13.4.0`)
+contains the Lite build of the previous release in `lite/Frameworks`.
+To get the correct Lite build, use the matching `-lite` tag as an exact version:
+
+```swift
+.package(url: "https://github.com/jitsi/jitsi-meet-ios-sdk-releases.git", exact: "13.4.0-lite")
+```
+
+In Xcode, set **Dependency Rule** to **Exact Version** and enter `13.4.0-lite`.
+
+Do not use a version range, for example `from: "13.4.0"` or **Up to Next Major Version**.
+SwiftPM sorts `13.4.0-lite` before `13.4.0`, so a range selects the full tag `13.4.0`,
+which contains the previous Lite build.
 
 ## API
 
