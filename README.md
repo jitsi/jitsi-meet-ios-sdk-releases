@@ -41,15 +41,28 @@ pod 'JitsiMeetSDKLite', :podspec => 'https://raw.githubusercontent.com/jitsi/jit
 
 ### Swift Package Manager (SPM)
 
-In Xcode, select **File > Add Package Dependencies…** and enter this URL:
-`https://github.com/jitsi/jitsi-meet-ios-sdk-releases.git`.
-Then add the `JitsiMeetSDK` product to your app target.
+The package has two products: `JitsiMeetSDK` (full SDK) and `JitsiMeetSDKLite` (Lite SDK).
+Choose **only one** product. **Do not add both products to the same target or app.**
+
+Always use an exact version, with the tag that matches your product:
+
+| Product | Tag | Example |
+|---|---|---|
+| `JitsiMeetSDK` | `X.Y.Z` | `13.4.0` |
+| `JitsiMeetSDKLite` | `X.Y.Z-lite` | `13.4.0-lite` |
+
+In Xcode:
+
+1. Select **File > Add Package Dependencies…**.
+2. Enter this URL: `https://github.com/jitsi/jitsi-meet-ios-sdk-releases.git`.
+3. Set **Dependency Rule** to **Exact Version** and enter the tag.
+4. Add the product to your app target.
 
 In a `Package.swift` file, add the package and the product:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/jitsi/jitsi-meet-ios-sdk-releases.git", from: "13.4.0")
+    .package(url: "https://github.com/jitsi/jitsi-meet-ios-sdk-releases.git", exact: "13.4.0")
 ],
 targets: [
     .target(
@@ -61,26 +74,23 @@ targets: [
 ]
 ```
 
-Swift Package Manager also adds the WebRTC and Giphy dependencies of the SDK.
-
-Choose **only one** product: `JitsiMeetSDK` **or** `JitsiMeetSDKLite`.
-**Do not add both products to the same target/app.**
-
-#### **JitsiMeetSDKLite**
-
-For `13.4.0` and earlier releases, the full release tag (for example `13.4.0`)
-contains the Lite build of the previous release in `lite/Frameworks`.
-To get the correct Lite build, use the matching `-lite` tag as an exact version:
+For the Lite SDK, use `exact: "13.4.0-lite"` and the `JitsiMeetSDKLite` product:
 
 ```swift
-.package(url: "https://github.com/jitsi/jitsi-meet-ios-sdk-releases.git", exact: "13.4.0-lite")
+.product(name: "JitsiMeetSDKLite", package: "jitsi-meet-ios-sdk-releases")
 ```
 
-In Xcode, set **Dependency Rule** to **Exact Version** and enter `13.4.0-lite`.
+To upgrade, change the exact version to the new tag.
 
-Do not use a version range, for example `from: "13.4.0"` or **Up to Next Major Version**.
-SwiftPM sorts `13.4.0-lite` before `13.4.0`, so a range selects the full tag `13.4.0`,
-which contains the previous Lite build.
+Swift Package Manager also adds the WebRTC dependency of the SDK, and the Giphy dependency for the full SDK.
+
+#### Why an exact version
+
+Both products come from the same package, so SwiftPM puts all tags in one version list.
+SwiftPM sorts `13.4.0-lite` before `13.4.0`, so a version range never selects a `-lite` tag.
+Examples of a version range are `from: "13.4.0"` and **Up to Next Major Version** in Xcode.
+Also, for `13.4.0` and earlier releases, the full tag contains the Lite build of the previous release.
+An exact version gives each product the build from its own tag.
 
 ### Project setup
 
