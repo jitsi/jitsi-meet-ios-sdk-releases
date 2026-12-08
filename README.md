@@ -6,6 +6,8 @@ release is tagged in this repository and contains the following frameworks:
 - Full SDK: `Frameworks/JitsiMeetSDK.xcframework` and `Frameworks/hermesvm.xcframework`
 - Lite SDK: `lite/Frameworks/JitsiMeetSDK.xcframework` and `lite/Frameworks/hermesvm.xcframework`
 
+The minimum iOS version is 15.1.
+
 ## Using the SDK
 
 ### CocoaPods
@@ -39,7 +41,7 @@ For the Lite SDK, use `JitsiMeetSDKLite` and the matching `-lite` tag:
 pod 'JitsiMeetSDKLite', :podspec => 'https://raw.githubusercontent.com/jitsi/jitsi-meet-ios-sdk-releases/13.4.0-lite/JitsiMeetSDKLite.podspec'
 ```
 
-### Swift Package Manager (SPM)
+### Swift Package Manager (SwiftPM)
 
 The package has two products: `JitsiMeetSDK` (full SDK) and `JitsiMeetSDKLite` (Lite SDK).
 Choose **only one** product. **Do not add both products to the same target or app.**
@@ -58,9 +60,12 @@ In Xcode:
 3. Set **Dependency Rule** to **Exact Version** and enter the tag.
 4. Add the product to your app target.
 
-In a `Package.swift` file, add the package and the product:
+In a `Package.swift` file, set the iOS platform to 15.1 or later, and add the package and the product:
 
 ```swift
+platforms: [
+    .iOS("15.1")
+],
 dependencies: [
     .package(url: "https://github.com/jitsi/jitsi-meet-ios-sdk-releases.git", exact: "13.4.0")
 ],
@@ -82,19 +87,19 @@ For the Lite SDK, use `exact: "13.4.0-lite"` and the `JitsiMeetSDKLite` product:
 
 To upgrade, change the exact version to the new tag.
 
-Swift Package Manager also adds the WebRTC dependency of the SDK, and the Giphy dependency for the full SDK.
+SwiftPM also adds the WebRTC dependency of the SDK, and the Giphy dependency for the full SDK.
 
 #### Why an exact version
 
 Both products come from the same package, so SwiftPM puts all tags in one version list.
 SwiftPM sorts `13.4.0-lite` before `13.4.0`, so a version range never selects a `-lite` tag.
 Examples of a version range are `from: "13.4.0"` and **Up to Next Major Version** in Xcode.
-Also, for `13.4.0` and earlier releases, the full tag contains the Lite build of the previous release.
+Also, for releases `13.3.2` to `13.4.0`, the full tag contains the Lite build of the previous release.
 An exact version gives each product the build from its own tag.
 
 ### Project setup
 
-After you add the SDK with CocoaPods or Swift Package Manager, configure your project:
+After you add the SDK with CocoaPods or SwiftPM, configure your project.
 
 Bitcode is not supported, so turn it off for your project.
 
@@ -114,15 +119,15 @@ you may want to set `UIViewControllerBasedStatusBarAppearance` to `NO` in your
 
 ## API
 
-The API is documented [here](https://jitsi.github.io/handbook/docs/dev-guide/dev-guide-ios-sdk).
+The API is documented in the [iOS SDK guide](https://jitsi.github.io/handbook/docs/dev-guide/dev-guide-ios-sdk).
 
 ## Issues
 
 Please report all issues related to this SDK to the [Jitsi Meet] repository.
 
+## Release notes
+
+See the [iOS SDK release notes](https://github.com/jitsi/jitsi-meet-release-notes/blob/master/CHANGELOG-MOBILE-SDKS.md#ios).
+
 [CocoaPods]: https://cocoapods.org
 [Jitsi Meet]: https://github.com/jitsi/jitsi-meet
-
-## Release notes
-Latest release notes:
-https://github.com/jitsi/jitsi-meet-release-notes/blob/master/CHANGELOG-MOBILE-SDKS.md#ios
