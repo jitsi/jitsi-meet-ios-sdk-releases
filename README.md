@@ -9,9 +9,10 @@ release is tagged in this repository and is composed of following framework:
 
 ### CocoaPods
 
-The recommended way for using the SDK is by using [CocoaPods](). In order to
-do so, add the `JitsiMeetSDK` dependency to your existing `Podfile` or create
-a new one following this example:
+[CocoaPods]() Trunk became read-only on December 2, 2026.
+Releases after `13.3.4` are not on Trunk, so `pod 'JitsiMeetSDK'` alone cannot install them.
+To use a newer release, point the pod at the podspec in the release tag.
+Add the `JitsiMeetSDK` dependency to your existing `Podfile`, or create a new one from this example:
 
 ```
 platform :ios, '15.1'
@@ -21,11 +22,21 @@ workspace 'JitsiMeetSDKTest.xcworkspace'
 target 'JitsiMeetSDKTest' do
   project 'JitsiMeetSDKTest.xcodeproj'
 
-  pod 'JitsiMeetSDK'
+  pod 'JitsiMeetSDK', :podspec => 'https://raw.githubusercontent.com/jitsi/jitsi-meet-ios-sdk-releases/13.4.0/JitsiMeetSDK.podspec'
 end
 ```
 
 Replace `JitsiMeetSDKTest` with your project and target names.
+Replace `13.4.0` with the release that you want.
+
+To upgrade, change the version in the URL and run `pod install`.
+`pod update` does not find new releases.
+
+For the Lite SDK, use `JitsiMeetSDKLite` and the matching `-lite` tag:
+
+```
+pod 'JitsiMeetSDKLite', :podspec => 'https://raw.githubusercontent.com/jitsi/jitsi-meet-ios-sdk-releases/13.4.0-lite/JitsiMeetSDKLite.podspec'
+```
 
 Bitcode is not supported, so turn it off for your project.
 
