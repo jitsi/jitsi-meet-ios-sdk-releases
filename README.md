@@ -62,6 +62,34 @@ To upgrade, change the exact version to the new tag.
 
 SwiftPM also adds the WebRTC dependency of the SDK, and the Giphy dependency for the full SDK.
 
+> [!WARNING]
+> **Known issue in SDK `13.4.0`:** with SwiftPM, the full SDK crashes when the app starts.
+> SwiftPM selects Giphy `2.4.0`, but the SDK needs Giphy `2.2.16`.
+> The crash log shows `Symbol not found` in `GiphyUISDK`.
+> The Lite SDK does not use Giphy, so this issue does not affect it.
+>
+> To prevent the crash, add Giphy `2.2.16` to your app with an exact version.
+>
+> In Xcode:
+>
+> 1. Select **File > Add Package Dependencies…**.
+> 2. Enter this URL: `https://github.com/Giphy/giphy-ios-sdk`.
+> 3. Set **Dependency Rule** to **Exact Version** and enter `2.2.16`.
+> 4. Add the `GiphyUISDK` product to your app target.
+>
+> In a `Package.swift` file, add the package and the product:
+>
+> ```swift
+> .package(url: "https://github.com/Giphy/giphy-ios-sdk", exact: "2.2.16")
+> ```
+>
+> ```swift
+> .product(name: "GiphyUISDK", package: "giphy-ios-sdk")
+> ```
+>
+> The next SDK release fixes this issue.
+> When you upgrade to that release, remove the Giphy dependency from your app.
+
 #### Why an exact version
 
 Both products come from the same package, so SwiftPM puts all tags in one version list.
