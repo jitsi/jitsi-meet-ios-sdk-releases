@@ -10,36 +10,9 @@ The minimum iOS version is 15.1.
 
 ## Using the SDK
 
-### CocoaPods
-
-[CocoaPods] Trunk became read-only on December 2, 2026.
-Releases after `13.3.4` are not on Trunk, so `pod 'JitsiMeetSDK'` alone cannot install them.
-To use a newer release, point the pod at the podspec in the release tag.
-Add the `JitsiMeetSDK` dependency to your existing `Podfile`, or create a new one from this example:
-
-```
-platform :ios, '15.1'
-
-workspace 'JitsiMeetSDKTest.xcworkspace'
-
-target 'JitsiMeetSDKTest' do
-  project 'JitsiMeetSDKTest.xcodeproj'
-
-  pod 'JitsiMeetSDK', :podspec => 'https://raw.githubusercontent.com/jitsi/jitsi-meet-ios-sdk-releases/13.4.0/JitsiMeetSDK.podspec'
-end
-```
-
-Replace `JitsiMeetSDKTest` with your project and target names.
-Replace `13.4.0` with the release that you want.
-
-To upgrade, change the version in the URL and run `pod install`.
-`pod update` does not find new releases.
-
-For the Lite SDK, use `JitsiMeetSDKLite` and the matching `-lite` tag:
-
-```
-pod 'JitsiMeetSDKLite', :podspec => 'https://raw.githubusercontent.com/jitsi/jitsi-meet-ios-sdk-releases/13.4.0-lite/JitsiMeetSDKLite.podspec'
-```
+> [!IMPORTANT]
+> Starting December 2, 2026, we do not distribute the iOS SDK with CocoaPods.
+> To add the SDK to your app, use SwiftPM.
 
 ### Swift Package Manager (SwiftPM)
 
@@ -99,7 +72,7 @@ An exact version gives each product the build from its own tag.
 
 ### Project setup
 
-After you add the SDK with CocoaPods or SwiftPM, configure your project.
+After you add the SDK with SwiftPM, configure your project.
 
 Bitcode is not supported, so turn it off for your project.
 
@@ -129,5 +102,4 @@ Please report all issues related to this SDK to the [Jitsi Meet] repository.
 
 See the [iOS SDK release notes](https://github.com/jitsi/jitsi-meet-release-notes/blob/master/CHANGELOG-MOBILE-SDKS.md#ios).
 
-[CocoaPods]: https://cocoapods.org
 [Jitsi Meet]: https://github.com/jitsi/jitsi-meet
