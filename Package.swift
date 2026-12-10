@@ -4,7 +4,7 @@ import PackageDescription
 
 let package = Package(
     name: "JitsiMeetSDK",
-    platforms: [.iOS(.v15)],
+    platforms: [.iOS("15.1")],
     products: [
         .library(
             name: "JitsiMeetSDK",
@@ -17,7 +17,7 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/jitsi/webrtc", from: "155.0.1"),
-        .package(url: "https://github.com/Giphy/giphy-ios-sdk", from: "2.2.16")
+        .package(url: "https://github.com/Giphy/giphy-ios-sdk", exact: "2.2.16")
     ],
     targets: [
         .binaryTarget(
