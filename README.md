@@ -23,8 +23,8 @@ Always use an exact version, with the tag that matches your product:
 
 | Product | Tag | Example |
 |---|---|---|
-| `JitsiMeetSDK` | `X.Y.Z` | `13.4.0` |
-| `JitsiMeetSDKLite` | `X.Y.Z-lite` | `13.4.0-lite` |
+| `JitsiMeetSDK` | `X.Y.Z` | `13.4.1` |
+| `JitsiMeetSDKLite` | `X.Y.Z-lite` | `13.4.1-lite` |
 
 In Xcode:
 
@@ -40,7 +40,7 @@ platforms: [
     .iOS("15.1")
 ],
 dependencies: [
-    .package(url: "https://github.com/jitsi/jitsi-meet-ios-sdk-releases.git", exact: "13.4.0")
+    .package(url: "https://github.com/jitsi/jitsi-meet-ios-sdk-releases.git", exact: "13.4.1")
 ],
 targets: [
     .target(
@@ -52,7 +52,7 @@ targets: [
 ]
 ```
 
-For the Lite SDK, use `exact: "13.4.0-lite"` and the `JitsiMeetSDKLite` product:
+For the Lite SDK, use `exact: "13.4.1-lite"` and the `JitsiMeetSDKLite` product:
 
 ```swift
 .product(name: "JitsiMeetSDKLite", package: "jitsi-meet-ios-sdk-releases")
@@ -62,39 +62,13 @@ To upgrade, change the exact version to the new tag.
 
 SwiftPM also adds the WebRTC dependency of the SDK, and the Giphy dependency for the full SDK.
 
-> [!WARNING]
-> **Known issue in SDK `13.4.0`:** with SwiftPM, the full SDK crashes when the app starts.
-> SwiftPM selects Giphy `2.4.0`, but the SDK needs Giphy `2.2.16`.
-> The crash log shows `Symbol not found` in `GiphyUISDK`.
-> The Lite SDK does not use Giphy, so this issue does not affect it.
->
-> To prevent the crash, add Giphy `2.2.16` to your app with an exact version.
->
-> In Xcode:
->
-> 1. Select **File > Add Package Dependencies…**.
-> 2. Enter this URL: `https://github.com/Giphy/giphy-ios-sdk`.
-> 3. Set **Dependency Rule** to **Exact Version** and enter `2.2.16`.
-> 4. Add the `GiphyUISDK` product to your app target.
->
-> In a `Package.swift` file, add the package and the product:
->
-> ```swift
-> .package(url: "https://github.com/Giphy/giphy-ios-sdk", exact: "2.2.16")
-> ```
->
-> ```swift
-> .product(name: "GiphyUISDK", package: "giphy-ios-sdk")
-> ```
->
-> The next SDK release fixes this issue.
-> When you upgrade to that release, remove the Giphy dependency from your app.
+If you added Giphy `2.2.16` to your app for SDK `13.4.0`, remove it when you upgrade to `13.4.1` or later.
 
 #### Why an exact version
 
 Both products come from the same package, so SwiftPM puts all tags in one version list.
-SwiftPM sorts `13.4.0-lite` before `13.4.0`, so a version range never selects a `-lite` tag.
-Examples of a version range are `from: "13.4.0"` and **Up to Next Major Version** in Xcode.
+SwiftPM sorts `13.4.1-lite` before `13.4.1`, so a version range never selects a `-lite` tag.
+Examples of a version range are `from: "13.4.1"` and **Up to Next Major Version** in Xcode.
 Also, for releases `13.3.2` to `13.4.0`, the full tag contains the Lite build of the previous release.
 An exact version gives each product the build from its own tag.
 
